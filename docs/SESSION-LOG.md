@@ -6,6 +6,17 @@ the next person has to decide. If you are returning cold, read the top entry, th
 
 ---
 
+## 2026-12-08: Claude, GitHub, Cloudflare diagram page
+
+**State: LIVE on `main`.** New page at `site/diagrams/claude-github-cloudflare/index.html`
+(https://inlandcustomtech.com/diagrams/claude-github-cloudflare/). Three tier cards
+(Claude builds, GitHub stores, Cloudflare ships), each with bullets and a one-line
+summary. Reuses `services/service.css`; page-specific styles are inline. Not linked from
+the nav or home page yet, and there is no `/diagrams/` index page. The same diagram is
+figure 07 in gu-27/knowledge/figures.
+
+---
+
 ## 2026-10-22: shipped to production
 
 **State: LIVE. `pathway` merged into `main` (fast-forward at `881d16e`) and deployed to

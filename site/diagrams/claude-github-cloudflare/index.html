@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude, GitHub, Cloudflare &#183; Inland Custom Tech</title>
+<meta name="description" content="Three tools, three jobs. How a website goes from an idea to live on the web.">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:title" content="Claude, GitHub, Cloudflare &#183; Inland Custom Tech">
+<meta property="og:description" content="Three tools, three jobs. How a website goes from an idea to live on the web.">
+<meta property="og:image" content="https://inlandcustomtech.com/img/og-image.png">
+<meta property="og:url" content="https://inlandcustomtech.com/diagrams/claude-github-cloudflare/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../services/service.css">
+<style>
+/* Diagram page. Cards follow BRAND.md: 2px black border, 20px radius, no fill.
+   Solid black arrows are the path. The one orange element is the result: live on the web. */
+.s-hero h1 span{font-weight:400}
+.tiers{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr);align-items:stretch}
+.tier{border:2px solid var(--black);border-radius:20px;padding:28px 26px;display:flex;flex-direction:column}
+.tier .eb{margin-bottom:14px}
+.tier h2{font-size:clamp(30px,3.4vw,40px);line-height:1;font-weight:800;letter-spacing:-.045em}
+.tier .role{font-size:17px;font-weight:600;color:var(--soft);margin:8px 0 20px}
+.tier ul{margin:0;padding-left:20px;color:var(--muted);font-size:16.5px;flex:1}
+.tier li+li{margin-top:10px}
+.tier li b{color:var(--black);font-weight:800}
+.tier .sum{margin-top:22px;padding-top:18px;border-top:3px solid var(--black);font-size:18px;font-weight:800;letter-spacing:-.015em;line-height:1.35}
+.arrow{display:flex;align-items:center;justify-content:center}
+.arrow svg{width:30px;height:30px}
+.result{display:flex;justify-content:flex-end;margin-top:18px}
+.result span{background:var(--orange);color:var(--black);font-weight:800;font-size:15px;letter-spacing:.02em;border-radius:999px;padding:10px 20px}
+.oneline{margin-top:56px;font-size:clamp(28px,3.6vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.04em;max-width:24ch}
+.oneline span{font-weight:400}
+@media (max-width:960px){
+ .tiers{grid-template-columns:1fr}
+ .arrow{height:44px} .arrow svg{transform:rotate(90deg)}
+ .result{justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap hd"><a href="../../index.html" aria-label="Inland Custom Tech home"><img class="logo" src="../../img/ict-logo.svg" alt="Inland Custom Tech" width="228" height="40"></a>
+<nav class="main" aria-label="Main"><a href="../../index.html#path">Your Path</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a></nav>
+<a class="btn go" href="https://calendar.app.google/bfwvT6jSwvPMqio67" data-schedule>Schedule Free Consultation</a></div></header>
+
+<main>
+<section class="s-hero" data-page="Diagram"><div class="wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><span>Diagrams</span><span aria-hidden="true">/</span><span aria-current="page">Claude, GitHub, Cloudflare</span></nav>
+<div class="eb">How a site gets built</div>
+<h1>Build it, store it, <span>ship it.</span></h1>
+<p class="lede">Three tools, three jobs. This is how a website goes from an idea in a conversation to live on the web, with a person approving every step.</p>
+</div></section>
+
+<section data-page="Three tiers"><div class="wrap">
+<div class="tiers" role="list">
+
+<article class="tier" role="listitem">
+<div class="eb">Tier 1 &#183; Build</div>
+<h2>Claude</h2>
+<div class="role">The builder</div>
+<ul>
+<li>Writes and edits the code from a plain-language request.</li>
+<li>Tests the change before it goes anywhere.</li>
+<li>Saves the work to GitHub as a draft, never straight to the live site.</li>
+<li><b>Why it matters:</b> you describe the result, and Claude does the typing.</li>
+</ul>
+<p class="sum">You say what you want. Claude builds it.</p>
+</article>
+
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M3 15H25M18 8l7 7-7 7" fill="none" stroke="#141413" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+<article class="tier" role="listitem">
+<div class="eb">Tier 2 &#183; Store</div>
+<h2>GitHub</h2>
+<div class="role">The filing cabinet</div>
+<ul>
+<li>Holds the official copy of every project.</li>
+<li>Keeps every version, so nothing is ever lost.</li>
+<li>A pull request lets you review a change before it counts.</li>
+<li><b>Why it matters:</b> one source of truth, and you stay in charge.</li>
+</ul>
+<p class="sum">GitHub keeps the work safe and lets you approve it.</p>
+</article>
+
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M3 15H25M18 8l7 7-7 7" fill="none" stroke="#141413" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+<article class="tier" role="listitem">
+<div class="eb">Tier 3 &#183; Ship</div>
+<h2>Cloudflare</h2>
+<div class="role">The storefront</div>
+<ul>
+<li>Watches GitHub and rebuilds the site when an approved change lands.</li>
+<li>Serves it fast, worldwide, on your own domain.</li>
+<li>Adds preview links, password gates, storage, and small apps.</li>
+<li><b>Why it matters:</b> secure hosting with no server to manage.</li>
+</ul>
+<p class="sum">Cloudflare puts the approved work live on the web.</p>
+</article>
+
+</div>
+<div class="result"><span>Live on the web</span></div>
+<p class="oneline">Claude builds it. GitHub stores it. <span>Cloudflare ships it.</span></p>
+</div></section>
+
+<div class="close"><div class="wrap">
+<div><div class="tag">Free &#183; No commitment</div><h2>Let&#8217;s figure it out <span>together.</span></h2><p>Want this set up for your own site or team? It starts with one free hour, no pitch, and an honest answer about whether we can help.</p></div>
+<div class="acts"><div class="phone"><small>Call</small>(509) 795-0112</div><a class="btn go" href="https://calendar.app.google/bfwvT6jSwvPMqio67" data-schedule>Schedule Free Consultation</a></div>
+</div></div>
+</main>
+
+<footer><div class="wrap"><img class="logo" src="../../img/ict-logo.svg" alt="Inland Custom Tech" width="228" height="40">
+<nav aria-label="Footer"><a href="../../index.html#path">Your Path</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a></nav>
+<span>&#169; 2026 Inland Custom Tech &#183; Spokane &amp; Coeur d&#8217;Alene &#183; Inland Northwest</span></div></footer>
+
+<script src="../../js/site.js"></script>
+</body>
+</html>
