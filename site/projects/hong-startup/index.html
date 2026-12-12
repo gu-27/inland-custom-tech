@@ -89,7 +89,27 @@ pre{background:var(--stone);border-radius:14px;padding:14px;white-space:pre-wrap
 .tools td:first-child{font-weight:800;color:var(--black);white-space:nowrap}
 .tbl{overflow-x:auto}
 footer{padding:8px 8px 24px;color:var(--soft);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ov button{font:inherit;text-align:left;cursor:pointer;background:transparent;border:2px solid var(--black);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.ov button:hover{background:var(--stone)}
+.ov button.cur{outline:3px solid var(--orange);outline-offset:2px}
+.ov-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ov-top b{color:var(--black);font-size:16px;font-weight:800}
+.ov-top span{font-size:12px;font-weight:800;color:var(--soft);white-space:nowrap}
+.ov small{font-size:13px;color:var(--soft)}
+.mini{margin-top:auto;height:10px;border-radius:999px;background:var(--stone);border:2px solid var(--black);overflow:hidden}
+.mini i{display:block;height:100%;width:0;background:var(--orange);transition:width .3s}
+.chev{width:34px;height:34px;border-radius:10px;border:2px solid var(--black);display:grid;place-items:center;flex-shrink:0;transition:transform .2s}
+.chev::before{content:"";width:9px;height:9px;border-right:3px solid var(--black);border-bottom:3px solid var(--black);transform:translateY(-2px) rotate(45deg)}
+details.ch[open] .chev,.sec.open .chev{transform:rotate(180deg)}
+details.ch summary{grid-template-columns:auto 1fr auto auto}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.sec-head h2{flex:1}
+.sec-toggle{background:transparent;border:none;padding:0;cursor:pointer;font:inherit;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:inherit}
+.page.dark .chev{border-color:var(--paper)}.page.dark .chev::before{border-color:var(--paper)}
+.sec:not(.open) .sec-body{display:none}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.bar i,.mini i,.chev{transition:none}}
 </style>
 </head>
 <body>
@@ -121,13 +141,17 @@ footer{padding:8px 8px 24px;color:var(--soft);font-size:14px;display:flex;justif
     <div class="bar" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pbar"></i></div>
     <div class="next"><span class="label">Up next</span><strong id="nextText">Loading…</strong><button class="btn small" type="button" id="goNext">Take me there</button></div>
   </div>
-  <p class="note" style="font-size:14px;color:var(--soft)">Ticks are saved in this browser on this device. If two of you share the work, pick one computer as the checklist, or tick on both.</p>
+  <span class="label">Chapters</span>
+  <div class="ov" id="ov" aria-label="Chapter overview"></div>
+  <div class="controls"><button class="btn ghost small" type="button" id="openAllTop">Open all chapters</button><button class="btn ghost small" type="button" id="closeAllTop">Close all chapters</button></div>
+  <p class="note" style="font-size:14px;color:var(--soft)">Tap a chapter to jump to it. Ticks are saved in this browser on this device. If two of you share the work, pick one computer as the checklist, or tick on both.</p>
 </section>
 
 <!-- CLAUDE IN CHROME -->
-<section class="page dark stack" id="chrome">
+<section class="page dark stack sec open" id="chrome">
   <div class="runhead"><span>Inland Custom Tech</span><span>How to do the setup tasks</span></div>
-  <h2>Let Claude do the clicking. <em>You stay in charge.</em></h2>
+  <div class="sec-head"><h2>Let Claude do the clicking. <em>You stay in charge.</em></h2><button class="sec-toggle" type="button" aria-expanded="true" aria-controls="chrome-body"><span class="tg-l">Hide</span><span class="chev" aria-hidden="true"></span></button></div>
+  <div class="sec-body stack" id="chrome-body">
   <p>Claude in Chrome is a browser extension that lets Claude open websites, click buttons and fill in forms in your own Chrome. Use it for every task marked <span class="tag chrome" style="border-color:var(--paper)">Claude in Chrome</span>. Sign in to the site yourself first, then tell Claude what you want in plain words. You type passwords and approve every payment yourself.</p>
   <div class="chrome-grid">
     <div><h3>Install it once</h3><p>Install the Claude extension from the Chrome Web Store, pin it to the toolbar, and sign in with your Claude account.</p></div>
@@ -136,6 +160,7 @@ footer{padding:8px 8px 24px;color:var(--soft);font-size:14px;display:flex;justif
   </div>
   <span class="label">Example request</span>
   <pre>I'm signed in to Cloudflare. Search for the domain [yourbusiness].com, show me the price, and add it to the cart. Stop before checkout so I can review and pay.</pre>
+  </div>
 </section>
 
 <!-- CHAPTERS -->
@@ -148,9 +173,10 @@ footer{padding:8px 8px 24px;color:var(--soft);font-size:14px;display:flex;justif
 </section>
 
 <!-- TOOLS -->
-<section class="page stack" id="tools">
+<section class="page stack sec" id="tools">
   <div class="runhead"><span>Inland Custom Tech</span><span>Your tool stack</span></div>
-  <h2>The tools. <em>Chosen once.</em></h2>
+  <div class="sec-head"><h2>The tools. <em>Chosen once.</em></h2><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="tools-body"><span class="tg-l">Show</span><span class="chev" aria-hidden="true"></span></button></div>
+  <div class="sec-body stack" id="tools-body">
   <p>MRI and People 2.0 already cover recruiting software, phones, payroll and invoicing. Everything below fills the gaps around them, so you don't pay twice for the same job.</p>
   <div class="tbl"><table class="tools">
     <thead><tr><th>Tool</th><th>What it does for you</th><th>Set up in</th></tr></thead>
@@ -167,6 +193,7 @@ footer{padding:8px 8px 24px;color:var(--soft);font-size:14px;display:flex;justif
       <tr><td>People 2.0</td><td>Employs the contract nurses, runs payroll, invoices facilities, checks credit.</td><td>Chapter 5</td></tr>
     </tbody>
   </table></div>
+  </div>
 </section>
 
 <!-- CLOSE -->
@@ -257,7 +284,7 @@ footer{padding:8px 8px 24px;color:var(--soft);font-size:14px;display:flex;justif
   function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
   var list=document.getElementById("chList"),html="";
   CH.forEach(function(c,ci){
-    html+='<details class="ch" id="ch'+ci+'"'+(ci===0?' open':'')+'><summary><span class="num">'+ci+'</span><span class="ch-title"><h3>'+c.t+'</h3><small>'+c.s+'</small></span><span class="ch-count" id="cc'+ci+'"></span></summary><div class="ch-body"><p class="ch-goal">'+c.goal+'</p><ul class="tasks">';
+    html+='<details class="ch" id="ch'+ci+'"><summary><span class="num">'+ci+'</span><span class="ch-title"><h3>'+c.t+'</h3><small>'+c.s+'</small></span><span class="ch-count" id="cc'+ci+'"></span><span class="chev" aria-hidden="true"></span></summary><div class="ch-body"><p class="ch-goal">'+c.goal+'</p><ul class="tasks">';
     c.tasks.forEach(function(t){
       var p=t[4],how=t[3]||"";
       if(p){how=(how?how+" ":"")+'Save the file as <span class="mono">'+esc(p.file)+'</span> in <span class="mono">'+esc(p.folder)+'</span>.';}
@@ -266,11 +293,20 @@ footer{padding:8px 8px 24px;color:var(--soft);font-size:14px;display:flex;justif
     html+='</ul></div></details>';
   });
   list.innerHTML=html;
+  var ov=document.getElementById("ov"),oh="";
+  CH.forEach(function(c,ci){oh+='<button type="button" data-ch="'+ci+'"><span class="ov-top"><b>'+ci+'. '+c.t+'</b><span id="oc'+ci+'"></span></span><small>'+c.s+'</small><span class="mini"><i id="ob'+ci+'"></i></span></button>';});
+  ov.innerHTML=oh;
+  function goCh(ci){var d=document.getElementById("ch"+ci);d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});}
+  ov.addEventListener("click",function(e){var b=e.target.closest("button[data-ch]");if(b)goCh(+b.dataset.ch);});
+  function setAll(o){document.querySelectorAll("details.ch").forEach(function(d){d.open=o;});}
+  document.getElementById("openAllTop").addEventListener("click",function(){setAll(true);});
+  document.getElementById("closeAllTop").addEventListener("click",function(){setAll(false);});
+  document.querySelectorAll(".sec-toggle").forEach(function(b){b.addEventListener("click",function(){var s=b.closest(".sec"),o=!s.classList.contains("open");s.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.querySelector(".tg-l").textContent=o?"Hide":"Show";});});
   var all=[];CH.forEach(function(c,ci){c.tasks.forEach(function(t){all.push({id:t[0],ci:ci,title:t[2],c:c,p:t[4]});});});
   function render(){
     var done=0,next=null;
     all.forEach(function(a){var on=!!st[a.id];document.getElementById(a.id).checked=on;var li=document.getElementById("li-"+a.id);li.classList.toggle("done",on);li.classList.remove("is-next");if(on)done++;else if(!next)next=a;});
-    CH.forEach(function(c,ci){var n=c.tasks.filter(function(t){return st[t[0]];}).length;document.getElementById("cc"+ci).textContent=n+" / "+c.tasks.length;document.getElementById("ch"+ci).setAttribute("data-done",n===c.tasks.length?"1":"0");});
+    CH.forEach(function(c,ci){var n=c.tasks.filter(function(t){return st[t[0]];}).length;document.getElementById("cc"+ci).textContent=n+" / "+c.tasks.length;document.getElementById("oc"+ci).textContent=n+" / "+c.tasks.length;document.getElementById("ob"+ci).style.width=Math.round(n/c.tasks.length*100)+"%";document.getElementById("ch"+ci).setAttribute("data-done",n===c.tasks.length?"1":"0");});
     var pct=Math.round(done/all.length*100);
     document.getElementById("pct").textContent=pct+"%";
     document.getElementById("pcount").textContent=done+" of "+all.length+" tasks done";
@@ -278,6 +314,7 @@ footer{padding:8px 8px 24px;color:var(--soft);font-size:14px;display:flex;justif
     document.querySelector(".bar").setAttribute("aria-valuenow",pct);
     if(next){document.getElementById("li-"+next.id).classList.add("is-next");document.getElementById("nextText").textContent="Chapter "+next.ci+" · "+next.title;}
     else document.getElementById("nextText").textContent="Every chapter is done. Keep the quarterly review going.";
+    document.querySelectorAll(".ov button").forEach(function(b){b.classList.toggle("cur",!!next&&+b.dataset.ch===next.ci);});
     window._next=next;
   }
   list.addEventListener("change",function(e){if(e.target.type==="checkbox"){st[e.target.id]=e.target.checked;save();render();}});
@@ -293,6 +330,7 @@ footer{padding:8px 8px 24px;color:var(--soft);font-size:14px;display:flex;justif
   var armed=false;
   document.getElementById("resetAll").addEventListener("click",function(){var m=document.getElementById("resetMsg");if(!armed){armed=true;m.textContent="Click again to clear every tick.";setTimeout(function(){armed=false;m.textContent="";},4000);return;}st={};save();render();armed=false;m.textContent="All ticks cleared.";});
   render();
+  if(window._next)document.getElementById("ch"+window._next.ci).open=true;
 })();
 </script>
 </body>
