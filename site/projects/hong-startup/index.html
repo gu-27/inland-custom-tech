@@ -109,6 +109,20 @@ details.ch summary{grid-template-columns:auto 1fr auto auto}
 .page.dark .chev{border-color:var(--paper)}.page.dark .chev::before{border-color:var(--paper)}
 .sec:not(.open) .sec-body{display:none}
 .controls{display:flex;gap:10px;flex-wrap:wrap}
+.guide{background:var(--orange);color:var(--black);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.guide .label{color:var(--black)}.guide .label::before{background:var(--black)}
+.g-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.g-title{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.1;color:var(--black);margin:0}
+.g-how{font-size:18px;color:var(--black);max-width:62ch}
+.g-done{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--black);color:var(--paper);border-radius:999px;padding:3px 10px}
+.g-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.gbtn{font:inherit;font-weight:800;font-size:15px;border-radius:12px;padding:11px 18px;cursor:pointer;border:2px solid var(--black);background:transparent;color:var(--black)}
+.gbtn.primary{background:var(--black);color:var(--paper)}
+.gbtn:disabled{opacity:.4;cursor:default}
+.gbtn:focus-visible{outline:3px solid var(--black);outline-offset:2px}
+.guide .tag{border-color:var(--black);background:transparent;color:var(--black)}
+.guide .tag.chrome{background:var(--black);color:var(--paper)}
+.g-msg{font-size:14px;font-weight:600}
 @media (prefers-reduced-motion:reduce){.bar i,.mini i,.chev{transition:none}}
 </style>
 </head>
@@ -139,8 +153,23 @@ details.ch summary{grid-template-columns:auto 1fr auto auto}
   <div class="progress">
     <div class="progress-row"><span class="big" id="pct">0%</span><span class="label" id="pcount">0 of 0 tasks done</span></div>
     <div class="bar" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pbar"></i></div>
-    <div class="next"><span class="label">Up next</span><strong id="nextText">Loading…</strong><button class="btn small" type="button" id="goNext">Take me there</button></div>
   </div>
+  <div class="guide" id="guide" aria-live="polite">
+    <div class="g-meta"><span class="label">Do this next</span><span id="gStep"></span></div>
+    <span id="gChapter" class="g-meta" style="letter-spacing:.06em"></span>
+    <h3 class="g-title" id="gTitle"></h3>
+    <div id="gTags"></div>
+    <p class="g-how" id="gHow"></p>
+    <div class="g-actions">
+      <button class="gbtn primary" type="button" id="gDone">Done, next step</button>
+      <button class="gbtn" type="button" id="gCopy" hidden>Copy prompt</button>
+      <button class="gbtn" type="button" id="gBack">Back</button>
+      <button class="gbtn" type="button" id="gSkip">Skip for now</button>
+      <button class="gbtn" type="button" id="gShow">Show in its chapter</button>
+      <span class="g-msg" id="gMsg"></span>
+    </div>
+  </div>
+  <p style="font-size:15px;color:var(--black)"><strong>Not sure what to do?</strong> Follow the orange box. Each step you finish there is ticked everywhere else on the page too.</p>
   <span class="label">Chapters</span>
   <div class="ov" id="ov" aria-label="Chapter overview"></div>
   <div class="controls"><button class="btn ghost small" type="button" id="openAllTop">Open all chapters</button><button class="btn ghost small" type="button" id="closeAllTop">Close all chapters</button></div>
@@ -303,6 +332,28 @@ details.ch summary{grid-template-columns:auto 1fr auto auto}
   document.getElementById("closeAllTop").addEventListener("click",function(){setAll(false);});
   document.querySelectorAll(".sec-toggle").forEach(function(b){b.addEventListener("click",function(){var s=b.closest(".sec"),o=!s.classList.contains("open");s.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.querySelector(".tg-l").textContent=o?"Hide":"Show";});});
   var all=[];CH.forEach(function(c,ci){c.tasks.forEach(function(t){all.push({id:t[0],ci:ci,title:t[2],c:c,p:t[4]});});});
+  var CK="hong-startup-cursor",cur=null;
+  try{cur=localStorage.getItem(CK);}catch(e){}
+  function idx(id){for(var i=0;i<all.length;i++)if(all[i].id===id)return i;return -1;}
+  function firstOpen(from){for(var i=from;i<all.length;i++)if(!st[all[i].id])return i;for(var j=0;j<from;j++)if(!st[all[j].id])return j;return -1;}
+  function setCur(i){cur=i>=0?all[i].id:null;try{if(cur)localStorage.setItem(CK,cur);else localStorage.removeItem(CK);}catch(e){}}
+  function renderGuide(){
+    var i=cur?idx(cur):-1; if(i<0){i=firstOpen(0);setCur(i);}
+    var g=document.getElementById("guide");
+    if(i<0){document.getElementById("gStep").textContent="All "+all.length+" steps done";document.getElementById("gChapter").textContent="";document.getElementById("gTitle").textContent="Every chapter is done.";document.getElementById("gTags").innerHTML="";document.getElementById("gHow").textContent="Keep the quarterly review going in chapter 7.";["gDone","gSkip","gCopy","gShow"].forEach(function(id){document.getElementById(id).hidden=true;});return;}
+    ["gDone","gSkip","gShow"].forEach(function(id){document.getElementById(id).hidden=false;});
+    var a=all[i],t=a.c.tasks.filter(function(x){return x[0]===a.id;})[0],done=!!st[a.id];
+    document.getElementById("gStep").textContent="Step "+(i+1)+" of "+all.length;
+    document.getElementById("gChapter").textContent="Chapter "+a.ci+" · "+a.c.t;
+    document.getElementById("gTitle").textContent=a.title;
+    document.getElementById("gTags").innerHTML='<span class="tag '+cls[t[1]]+'">'+t[1]+'</span>'+(done?' <span class="g-done">Done</span>':'');
+    document.getElementById("gHow").innerHTML=document.querySelector("#li-"+a.id+" .t-how").innerHTML;
+    document.getElementById("gCopy").hidden=!a.p;
+    document.getElementById("gDone").textContent=done?"Next step":"Done, next step";
+    document.getElementById("gBack").disabled=i===0;
+    document.getElementById("gMsg").textContent="";
+  }
+  function promptText(a){var p=a.p;return TPL.replace("{CH}",a.ci+". "+a.c.t).replace("{MOD}",p.mod).replace("{TOPICS}",p.topics).replace("{FILE}",p.file);}
   function render(){
     var done=0,next=null;
     all.forEach(function(a){var on=!!st[a.id];document.getElementById(a.id).checked=on;var li=document.getElementById("li-"+a.id);li.classList.toggle("done",on);li.classList.remove("is-next");if(on)done++;else if(!next)next=a;});
@@ -312,8 +363,8 @@ details.ch summary{grid-template-columns:auto 1fr auto auto}
     document.getElementById("pcount").textContent=done+" of "+all.length+" tasks done";
     document.getElementById("pbar").style.width=pct+"%";
     document.querySelector(".bar").setAttribute("aria-valuenow",pct);
-    if(next){document.getElementById("li-"+next.id).classList.add("is-next");document.getElementById("nextText").textContent="Chapter "+next.ci+" · "+next.title;}
-    else document.getElementById("nextText").textContent="Every chapter is done. Keep the quarterly review going.";
+    if(next){document.getElementById("li-"+next.id).classList.add("is-next");}
+    renderGuide();
     document.querySelectorAll(".ov button").forEach(function(b){b.classList.toggle("cur",!!next&&+b.dataset.ch===next.ci);});
     window._next=next;
   }
@@ -325,10 +376,14 @@ details.ch summary{grid-template-columns:auto 1fr auto auto}
     var m=document.getElementById("msg-"+a.id);
     try{navigator.clipboard.writeText(text).then(function(){m.textContent="Copied. Paste it into your Staffing brain Project.";},function(){m.textContent="Copy was blocked. Try again or use another browser.";});}catch(err){m.textContent="Copy was blocked. Try again or use another browser.";}
   });
-  document.getElementById("goNext").addEventListener("click",function(){var n=window._next;if(!n){location.hash="#chapters";return;}var d=document.getElementById("ch"+n.ci);d.open=true;document.getElementById("li-"+n.id).scrollIntoView({behavior:"smooth",block:"center"});});
   document.getElementById("expandAll").addEventListener("click",function(){var ds=document.querySelectorAll("details.ch"),open=[].some.call(ds,function(d){return !d.open;});ds.forEach(function(d){d.open=open;});this.textContent=open?"Close all chapters":"Open all chapters";});
   var armed=false;
-  document.getElementById("resetAll").addEventListener("click",function(){var m=document.getElementById("resetMsg");if(!armed){armed=true;m.textContent="Click again to clear every tick.";setTimeout(function(){armed=false;m.textContent="";},4000);return;}st={};save();render();armed=false;m.textContent="All ticks cleared.";});
+  document.getElementById("resetAll").addEventListener("click",function(){var m=document.getElementById("resetMsg");if(!armed){armed=true;m.textContent="Click again to clear every tick.";setTimeout(function(){armed=false;m.textContent="";},4000);return;}st={};save();setCur(-1);render();armed=false;m.textContent="All ticks cleared.";});
+  document.getElementById("gDone").addEventListener("click",function(){var i=idx(cur);if(i<0)return;st[all[i].id]=true;save();var n=firstOpen(i+1);setCur(n);render();});
+  document.getElementById("gSkip").addEventListener("click",function(){var i=idx(cur);if(i<0)return;setCur(i+1<all.length?i+1:0);render();});
+  document.getElementById("gBack").addEventListener("click",function(){var i=idx(cur);if(i>0){setCur(i-1);render();}});
+  document.getElementById("gShow").addEventListener("click",function(){var i=idx(cur);if(i<0)return;var a=all[i];document.getElementById("ch"+a.ci).open=true;document.getElementById("li-"+a.id).scrollIntoView({behavior:"smooth",block:"center"});});
+  document.getElementById("gCopy").addEventListener("click",function(){var a=all[idx(cur)],m=document.getElementById("gMsg");try{navigator.clipboard.writeText(promptText(a)).then(function(){m.textContent="Copied. Paste it into your Staffing brain Project.";},function(){m.textContent="Copy was blocked. Try again.";});}catch(e){m.textContent="Copy was blocked. Try again.";}});
   render();
   if(window._next)document.getElementById("ch"+window._next.ci).open=true;
 })();
