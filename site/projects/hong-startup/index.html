@@ -218,7 +218,7 @@ details.ch summary{grid-template-columns:auto 1fr auto auto}
     ["a3","Claude in Chrome","Create a GitHub account","Ask Claude in Chrome to open github.com/signup and fill in the form. You choose the password."],
     ["a4","Pro help","Create the private brain repository","John sets up a private repository named staffing-brain, with a folder per chapter and the prompts inside. You'll get an invite by email."],
     ["a5","Claude in Chrome","Create a Claude Project called Staffing brain","Ask Claude in Chrome to create the Project and connect your staffing-brain repository from GitHub, so every chat starts with your brain in view."],
-    ["a6","Prompt","Kickoff conversation","Who you are, why this business, and what success looks like in a year.",{mod:"Kickoff",topics:"who is in the family business, why nurse staffing, what success looks like in 12 months, how much time each person can give",file:"00-overview.md",folder:"/"}]
+    ["a6","Prompt","Kickoff conversation","Who you are, why this business, and what success looks like in a year. Paste Claude's write-up into 00-overview.md under \"0. Kickoff\" and keep the other headings.",{mod:"Kickoff",topics:"who is in the family business, why nurse staffing, what success looks like in 12 months, how much time each person can give",file:"00-overview.md",folder:"/",paste:true}]
    ]},
    {t:"Decide and sign",s:"MRI and People 2.0",goal:"Sign MRI and People 2.0 with clear terms and the family on the same page.",tasks:[
     ["b1","Prompt","Family and roles","",{mod:"Family and roles",topics:"who owns what share, who works in the business and in what role, how decisions get made, how much money and risk the family will put in, stop points if it isn't working",file:"family-charter.md",folder:"01-decide-and-sign"}],
@@ -287,7 +287,7 @@ details.ch summary{grid-template-columns:auto 1fr auto auto}
     html+='<details class="ch" id="ch'+ci+'"><summary><span class="num">'+ci+'</span><span class="ch-title"><h3>'+c.t+'</h3><small>'+c.s+'</small></span><span class="ch-count" id="cc'+ci+'"></span><span class="chev" aria-hidden="true"></span></summary><div class="ch-body"><p class="ch-goal">'+c.goal+'</p><ul class="tasks">';
     c.tasks.forEach(function(t){
       var p=t[4],how=t[3]||"";
-      if(p){how=(how?how+" ":"")+'Save the file as <span class="mono">'+esc(p.file)+'</span> in <span class="mono">'+esc(p.folder)+'</span>.';}
+      if(p&&!p.paste){how=(how?how+" ":"")+'Save the file as <span class="mono">'+esc(p.file)+'</span> in <span class="mono">'+esc(p.folder)+'</span>.';}
       html+='<li id="li-'+t[0]+'"><input type="checkbox" id="'+t[0]+'"><div><div class="t-head"><label for="'+t[0]+'">'+t[2]+'</label><span class="tag '+cls[t[1]]+'">'+t[1]+'</span></div><p class="t-how">'+how+'</p>'+(p?'<div class="t-actions"><button class="btn small" type="button" data-copy="'+t[0]+'">Copy prompt</button><span class="copied" id="msg-'+t[0]+'" aria-live="polite"></span></div>':'')+'</div></li>';
     });
     html+='</ul></div></details>';
