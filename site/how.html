@@ -20,12 +20,25 @@
 <style>
 .s-hero h1{font-size:clamp(44px,7vw,92px)}
 .s-hero h1 span{display:block;color:var(--orange)}
-.ttl{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
-.ttl li{position:relative;padding-left:20px;color:var(--muted);font-size:17px;line-height:1.5}
-.ttl li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--orange)}
-.ttl b{color:var(--black)}
-.ttmore{margin-top:18px}
-.ttmore a{font-weight:800;color:var(--black)}
+.hchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hchip{font:inherit;font-weight:800;font-size:15px;padding:11px 18px;border-radius:999px;border:2px solid var(--black);background:transparent;color:var(--black);cursor:pointer}
+.hchip[aria-pressed="true"]{background:var(--black);color:var(--paper)}
+.hchip:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.hcol ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.hhead{background:var(--black);color:var(--paper);border-radius:20px;padding:22px 22px 20px}
+.hhead h2{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--paper)}
+.hhead p{margin-top:8px;font-size:15px;opacity:.8;color:var(--paper)}
+.hc{border:2px solid var(--black);border-radius:16px;padding:14px 16px;display:grid;gap:3px;transition:background .2s,opacity .2s,border-color .2s}
+.hc b{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.hc span{font-size:14.5px;color:var(--muted);line-height:1.4}
+.hgrid.filtered .hc{opacity:.35;border-color:var(--rule)}
+.hgrid.filtered .hc.on{opacity:1;background:var(--orange);border-color:var(--orange)}
+.hgrid.filtered .hc.on span{color:var(--black)}
+.hgrid-page .wrap{padding-top:8px}
+.hfoot{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.hc{transition:none}}
 </style>
 </head>
 <body>
@@ -38,12 +51,11 @@
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">How I help</span></nav>
 <div class="eb">How I help</div>
 <h1>Tools, talks, <span>and transformation.</span></h1>
-<p class="lede">Three ways to work together, from a quick setup to a change that lasts. Pick the one that fits, or start with a free call and we will figure it out.</p>
+<p class="lede">Pick where you are starting. The best fits light up.</p>
+<div class="hchips" role="group" aria-label="Where are you starting?"><button type="button" class="hchip" data-p="p" aria-pressed="false">Personal</button><button type="button" class="hchip" data-p="s" aria-pressed="false">Small organization</button><button type="button" class="hchip" data-p="m" aria-pressed="false">Mid-size</button><button type="button" class="hchip" data-p="e" aria-pressed="false">Enterprise</button><button type="button" class="hchip all" data-p="all" aria-pressed="true">See all</button></div>
 </div></section>
-<section class="blocks"><div class="wrap">
-<div class="block" id="tools"><h2>Tools</h2><div><p>Things I build or set up for you, ready to use and yours to keep.</p><ul class="ttl"><li><b>Rebrand and website.</b> A brand and a site that say who you are, with the simple tools behind it.</li><li><b>AI starter kit.</b> Set up and comfortable with AI, customized to how you work.</li><li><b>Personal or company brain.</b> Your notes, meetings, and past work in one place you own, so AI answers from what you know.</li><li><b>Automations.</b> The repetitive tasks in your week, set up to run on their own.</li><li><b>Website audit.</b> A clear report on what is slow, what breaks on phones, and where a visitor gets lost, with what to fix first.</li><li><b>Dashboards.</b> Scattered numbers pulled onto one clear page.</li><li><b>Privacy tools.</b> Ways to use AI without handing over personal details.</li></ul><p class="ttmore"><a href="projects.html">See things I have built &#8594;</a></p></div></div>
-<div class="block" id="talks"><h2>Talks</h2><div><p>One session for your team, class, or event. An easy first step.</p><ul class="ttl"><li><b>Mindful technology use.</b> Using tools on purpose, and noticing when they use you.</li><li><b>AI, used well.</b> Useful, honest, and still human.</li><li><b>Tool overviews.</b> What is out there, what it does, and what it is worth.</li><li><b>Strategy sessions.</b> Where technology fits in your plans, worked out together.</li><li><b>Curiosity and exploration.</b> Hands-on time to try things, ask questions, and get unstuck.</li></ul></div></div>
-<div class="block" id="transformation"><h2>Transformation</h2><div><p>Longer work alongside your team, for change that holds after I leave.</p><ul class="ttl"><li><b>Training built around your people.</b> Concepts learned through what people care about, then skills built on their real work.</li><li><b>A culture of curious problem solvers.</b> Norms, environments, and experiences where growth through technology is expected and valued.</li><li><b>Technology strategy.</b> A clear plan for the tools you have and the ones you need, and a team ready to use them.</li></ul><p class="ttmore"><a href="projects.html#p-tbc">See how training and culture work &#8594;</a></p></div></div>
+<section class="hgrid-page" data-page="Three ways in"><div class="wrap"><div class="hgrid"><section class="hcol" id="tools" aria-labelledby="h-tools"><div class="hhead"><h2 id="h-tools">Tools</h2><p>Built for you. Yours to keep.</p></div><ul><li class="hc" data-for="s"><b>Website and rebrand</b><span>A brand and site that say who you are.</span></li><li class="hc" data-for="sm"><b>Website audit</b><span>What is slow, broken, or confusing, and what to fix first.</span></li><li class="hc" data-for="psm"><b>AI starter kit</b><span>Set up and comfortable with AI, your way.</span></li><li class="hc" data-for="p"><b>Personal brain</b><span>Your notes and ideas in one place you own.</span></li><li class="hc" data-for="sme"><b>Company brain</b><span>Your team&#8217;s knowledge, ready when you ask.</span></li><li class="hc" data-for="ps"><b>Automations</b><span>Repeat tasks that run on their own.</span></li><li class="hc" data-for="sm"><b>Dashboards</b><span>Your numbers on one page.</span></li><li class="hc" data-for="p"><b>Family planner</b><span>One link. Each kid builds their own.</span></li></ul></section><section class="hcol" id="talks" aria-labelledby="h-talks"><div class="hhead"><h2 id="h-talks">Talks</h2><p>One session. An easy first step.</p></div><ul><li class="hc" data-for="pe"><b>Mindful technology use</b><span>Using tools on purpose.</span></li><li class="hc" data-for="psme"><b>AI, used well</b><span>Useful, honest, and still human.</span></li><li class="hc" data-for="sm"><b>Tool overviews</b><span>What is out there and what it is worth.</span></li><li class="hc" data-for="sme"><b>Strategy session</b><span>Where technology fits your plans.</span></li><li class="hc" data-for="pe"><b>Curiosity and exploration</b><span>Hands-on time to try things.</span></li></ul></section><section class="hcol" id="transformation" aria-labelledby="h-transformation"><div class="hhead"><h2 id="h-transformation">Transformation</h2><p>Change that lasts after I leave.</p></div><ul><li class="hc" data-for="me"><b>Training built around your people</b><span>Learned their way, built on real work.</span></li><li class="hc" data-for="e"><b>A culture of curious problem solvers</b><span>Norms and environments where growth is expected.</span></li><li class="hc" data-for="me"><b>Technology strategy</b><span>A plan for the tools you have and need.</span></li></ul></section></div>
+<div class="hfoot"><a class="btn go" href="https://calendar.app.google/bfwvT6jSwvPMqio67" data-schedule>Book your free consultation</a><a class="btn line" href="projects.html">See things I have built</a></div>
 </div></section>
 <div class="close"><div class="wrap">
 <div><div class="tag">Free &#183; No commitment</div><h2>Let&#8217;s figure it out <span>together.</span></h2><p>Every conversation starts the same way: thirty free minutes, no pitch, and an honest answer about whether I can help.</p></div>
@@ -56,5 +68,13 @@
 <span>&#169; 2026 Inland Custom Tech &#183; Spokane &amp; Coeur d&#8217;Alene &#183; Inland Northwest</span></div></footer>
 
 <script src="js/site.js"></script>
+<script>
+(function(){var g=document.querySelector('.hgrid');if(!g)return;var chips=[].slice.call(document.querySelectorAll('.hchip'));var cards=[].slice.call(document.querySelectorAll('.hc'));
+function pick(k){chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.p===k?'true':'false')});
+if(k==='all'){g.classList.remove('filtered');cards.forEach(function(c){c.classList.remove('on')});return;}
+g.classList.add('filtered');cards.forEach(function(c){c.classList.toggle('on',c.dataset.for.indexOf(k)>-1)});}
+chips.forEach(function(c){c.addEventListener('click',function(){pick(c.dataset.p);try{history.replaceState(null,'','#for-'+c.dataset.p)}catch(e){}})});
+var m=(location.hash||'').match(/^#for-(p|s|m|e)$/);if(m)pick(m[1]);})();
+</script>
 </body>
 </html>
