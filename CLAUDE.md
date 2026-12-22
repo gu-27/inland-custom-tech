@@ -17,6 +17,7 @@ inline CSS, ten service pages sharing one stylesheet, and a short script on each
 ```
 site/          deployable root (Cloudflare Pages serves this directory)
   index.html   the home page
+  projects.html  Projects: one card per real build, each with an animated diagram
   js/site.js   booking URLs + the wiring that applies them. Loaded by every page
   services/    one page per step of "Your path", plus service.css
   img/         favicons, og-image, headshot, logo SVG
@@ -86,7 +87,9 @@ pages. Pages are paper. Graphite is punctuation, used twice: the values strip an
 closing CTA page. Home page order:
 
 ```
-cover (hero) · [graphite strip] · who · range · path · where it helps · [graphite close] · about · built with · contact · footer on the desk
+cover (hero, four lanes) · [graphite strip, verbs link out] · customize your view (+ orange more-details bar) · about · [graphite close with booking] · footer on the desk
+
+Deep pages (own files): how.html (tools, talks, transformation), about.html, path.html (what I do: TTT band, range, experience, your path), help.html (where it helps), built-with.html, projects.html. Header nav: How I Help, Projects, About, plus the booking button.
 ```
 
 Each paper page that has a `data-page` attribute gets a running head: "Inland Custom

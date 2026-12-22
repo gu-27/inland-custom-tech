@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects &#183; Inland Custom Tech</title>
+<meta name="description" content="Custom builds, shown the way they work. A marketing engine, a company knowledge base, a family planner, and more as they ship.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="Projects &#183; Inland Custom Tech">
+<meta property="og:description" content="Custom builds, shown the way they work.">
+<meta property="og:image" content="https://inlandcustomtech.com/img/og-image.png">
+<meta property="og:url" content="https://inlandcustomtech.com/projects.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="services/service.css">
+<style>
+.s-hero h1{font-size:clamp(44px,7vw,92px)}
+.s-hero h1 span{display:block;color:var(--orange)}
+.proj{display:grid;gap:28px}
+.pcard{border:2px solid var(--black);border-radius:20px;padding:32px;display:grid;grid-template-columns:1fr;gap:26px;background:var(--paper)}
+.pcard .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;align-items:end}
+.pcard .intro .for{margin:0}
+.pcard .tagrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pcard .status{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.pcard .status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.pcard h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.045em;line-height:1.05;margin:14px 0 10px}
+.pcard .for{font-size:17px;color:var(--muted);line-height:1.5;margin:0 0 18px}
+.pcard ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pcard ol li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:15px;line-height:1.5;color:var(--muted)}
+.pcard ol li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--black);color:var(--paper);font:800 13px/26px var(--font-body);text-align:center}
+.pcard ol li b{color:var(--black)}
+.pcard .tools{margin-top:18px;font-size:13px;font-weight:700;color:var(--soft)}
+.stage{background:var(--stone);border-radius:14px;padding:20px 24px;margin:0}
+.stage svg{max-width:760px;margin:0 auto}
+.stage svg{display:block;width:100%;height:auto}
+.stage figcaption{font-size:13px;color:var(--soft);margin-top:8px;text-align:center}
+.t{font:800 12px var(--font-body);fill:var(--black)}
+.ts{font:700 10px var(--font-body);fill:var(--soft)}
+.tw{font:800 11px var(--font-body);fill:var(--paper)}
+.ln{fill:none;stroke:var(--black);stroke-width:2}
+.dash{fill:none;stroke:var(--soft);stroke-width:2;stroke-dasharray:4 5}
+.box{fill:var(--paper);stroke:var(--black);stroke-width:2}
+.col{fill:var(--paper);stroke:var(--rule);stroke-width:2}
+.ink{fill:var(--black)}
+.org{fill:var(--orange)}
+.flow{stroke-dasharray:4 5;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.idea{animation:move 8s ease-in-out infinite}
+@keyframes move{0%,8%{transform:translate(0,0)}22%,30%{transform:translate(104px,0)}44%,52%{transform:translate(208px,0)}66%,74%{transform:translate(312px,0)}88%,100%{transform:translate(312px,0);opacity:0}}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 8s ease-out infinite}
+@keyframes ping{0%,70%{transform:scale(.4);opacity:0}76%{transform:scale(1);opacity:1}92%,100%{opacity:0}}
+.drop{animation:drop 4s ease-in infinite}
+@keyframes drop{0%{transform:translate(0,0);opacity:0}10%{opacity:1}55%{transform:translate(var(--dx),var(--dy));opacity:1}62%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.d2{animation-delay:1s}.d3{animation-delay:2s}.d4{animation-delay:3s}
+.type{animation:type 6s steps(1) infinite}
+@keyframes type{0%,30%{opacity:0}35%,100%{opacity:1}}
+.ans{animation:ans 6s ease infinite}
+@keyframes ans{0%,50%{opacity:0;transform:translateY(6px)}60%,92%{opacity:1;transform:none}100%{opacity:0}}
+.tick,.star,.grow{}
+.tick{stroke-dasharray:12;stroke-dashoffset:12;animation:tick 5s ease infinite}
+@keyframes tick{0%,30%{stroke-dashoffset:12}45%,100%{stroke-dashoffset:0}}
+.star{transform-box:fill-box;transform-origin:center;animation:star 5s ease infinite}
+@keyframes star{0%,50%{transform:scale(0)}62%{transform:scale(1.4)}70%,100%{transform:scale(1)}}
+.grow{transform-box:fill-box;transform-origin:left center;animation:grow 5s ease infinite}
+@keyframes grow{0%,20%{transform:scaleX(.3)}60%,100%{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.tick,.star,.grow{animation:none;stroke-dashoffset:0;transform:none}.flow,.idea,.ping,.drop,.type,.ans{animation:none}.idea{opacity:0}.idea.k{opacity:1;transform:translate(312px,0)}.ans,.type{opacity:1}.drop{opacity:0}}
+.coming{border:2px dashed var(--rule);border-radius:20px;padding:24px 28px;color:var(--soft);font-size:16px}
+@media (max-width:960px){.pcard{padding:22px}.pcard .intro{grid-template-columns:1fr}.pcard ol{grid-template-columns:1fr}.stage{padding:12px}}
+.paperdot{fill:var(--paper)}
+.bob{animation:bob 3.2s ease-in-out infinite}.b1{animation-delay:-.8s}.b2{animation-delay:-1.6s}.b3{animation-delay:-2.4s}
+@keyframes bob{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-3px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,3px)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop 7s ease infinite}
+.p1{animation-delay:.3s}.p2{animation-delay:.6s}.p3{animation-delay:.9s}.p4{animation-delay:1.2s}.p5{animation-delay:1.5s}.p6{animation-delay:1.8s}
+@keyframes pop{0%,8%{transform:scale(0);opacity:0}20%,88%{transform:scale(1);opacity:1}100%{transform:scale(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bob,.pop{animation:none}}
+.tbc{gap:30px}
+.tbc-head .for{max-width:68ch;margin-top:4px}
+.tbc-part{display:grid;gap:22px;border-top:2px solid var(--black);padding-top:26px}
+.tbc-part .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;align-items:end}
+.tbc-part h3{font-size:clamp(24px,2.8vw,32px);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:12px 0 6px}
+@media(max-width:860px){.tbc-part .intro{grid-template-columns:1fr}}
+</style>
+<style>
+.viz{background:var(--stone);border-radius:14px;padding:12px;font-size:12px}
+.viz.dia{padding:10px 8px}
+.dia svg{display:block;width:100%;height:auto}
+.dia .wire{fill:none;stroke:#141413;stroke-width:2;stroke-dasharray:4 4}
+.dia .l-node rect{fill:#FAF9F6;stroke:#141413;stroke-width:2}
+.dia .ic{fill:none;stroke:#141413;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dia .done{fill:#D97757}
+.dia .ck{fill:none;stroke:#141413;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dia .pulse{fill:#D97757}
+.dia .t{font:700 9.5px Manrope,sans-serif;fill:#141413;text-anchor:middle}
+.dia .t.b{font-weight:800}
+.dia .t.s{font-size:7.5px;font-weight:800}
+.dia .doc rect{fill:#FAF9F6;stroke:#141413;stroke-width:2}
+.dia .hub{fill:#141413}
+.dia .arrow{fill:none;stroke:#141413;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dia .ans rect:first-child{fill:#FAF9F6;stroke:#141413;stroke-width:2}
+.dia .ln2{stroke:#6B6A65;stroke-width:3;stroke-linecap:round}
+.dia .cite{fill:#D97757}
+.dia .hard{fill:none;stroke:#141413;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.dia .hardhead{fill:none;stroke:#141413;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.dia .l-chip{fill:#D97757}
+.dia .pill rect{fill:#141413}
+.dia .pill .t{fill:#FAF9F6;font-size:9px}
+.dia .join{fill:none;stroke:#141413;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dia .man rect{fill:#FAF9F6;stroke:#6B6A65;stroke-width:1.5;stroke-dasharray:3 3}
+.dia .man .t{fill:#6B6A65}
+.dia .soft{fill:none;stroke:#6B6A65;stroke-width:1.5;stroke-dasharray:3 3}
+.dia .softhead{fill:none;stroke:#6B6A65;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dia .tl{font:700 8.6px Manrope,sans-serif;fill:#141413}
+.dia .orbit{fill:none;stroke:#6B6A65;stroke-width:1.5;stroke-dasharray:3 4}
+.dia .spoke{stroke:#141413;stroke-width:1.5;stroke-dasharray:2 3}
+.dia .spin{transform-box:view-box;transform-origin:128px 62px;animation:orbit 16s linear infinite}
+.dia .co{fill:#FAF9F6;font-size:8.5px;font-weight:800}
+.dia .chip{fill:#FAF9F6;stroke:#141413;stroke-width:1.5}
+.dia .spin2{transform-box:view-box;transform-origin:86px 60px;animation:orbit 24s linear infinite}
+.dia .spin2 .cr{transform-box:fill-box;transform-origin:center;animation:orbit 24s linear infinite reverse}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.app{border:2px solid var(--black);border-radius:20px;padding:22px 22px 24px;display:grid;gap:8px;align-content:start}
+.app h3{font-size:21px;font-weight:800;letter-spacing:-.025em;line-height:1.2}
+.app p{font-size:15px;color:var(--muted);line-height:1.5}
+.app .viz{margin-bottom:6px}
+.try{justify-self:start;margin-top:4px;font-size:14px;font-weight:800;color:var(--black);text-decoration:underline;text-underline-offset:3px}
+.pmore .ph{font-size:clamp(32px,4.4vw,54px);font-weight:800;letter-spacing:-.045em;line-height:1;margin:14px 0 28px}
+.pmore .viz{background:var(--stone);border-radius:14px;padding:10px 8px}
+.pmore .viz svg{display:block;width:100%;height:auto}
+@media(max-width:860px){.apps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd"><a href="index.html" aria-label="Inland Custom Tech home"><img class="logo" src="img/ict-logo.svg" alt="Inland Custom Tech" width="228" height="40"></a>
+<nav class="main" aria-label="Main"><a href="how.html">How I Help</a><a href="projects.html">Projects</a><a href="about.html">About</a></nav>
+<a class="btn go" href="https://calendar.app.google/bfwvT6jSwvPMqio67" data-schedule>Book your free consultation</a></div></header>
+
+<main>
+<section class="s-hero" data-page="Projects"><div class="wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Projects</span></nav>
+<div class="eb">Projects</div>
+<h1>Built for one client. <span>Shown how it works.</span></h1>
+<p class="lede">Every build starts with one person's problem. Here are a few, drawn the way they actually run. More get added as they ship.</p>
+</div></section>
+
+<section class="blocks"><div class="wrap proj">
+
+<article class="pcard" aria-labelledby="p-mkt">
+<div class="intro"><div><div class="tagrow"><span class="status">In progress &#183; Marketing</span></div>
+<h2 id="p-mkt">A marketing pipeline</h2></div>
+<p class="for">For a student-led organization with a lot to say and a small team saying it. The goal: post with a plan, not just to stay busy.</p></div>
+<figure class="stage" aria-label="Diagram: a strategy (brand, audiences, core message, channels) holds a plan (goals, calendar, roles, measures), which holds the campaigns and the tools, like the idea board. Out comes faster, better marketing.">
+<svg viewBox="0 0 520 300">
+<rect x="6" y="10" width="408" height="252" rx="18" class="col"/>
+<text x="24" y="36" class="ts">STRATEGY</text>
+<g><rect x="22" y="52" width="104" height="26" rx="13" class="ink"/><text x="74" y="69" text-anchor="middle" class="tw" style="font-size:10px">Brand</text></g>
+<g><rect x="22" y="88" width="104" height="26" rx="13" class="ink"/><text x="74" y="105" text-anchor="middle" class="tw" style="font-size:10px">Audiences</text></g>
+<g><rect x="22" y="124" width="104" height="26" rx="13" class="ink"/><text x="74" y="141" text-anchor="middle" class="tw" style="font-size:10px">Core message</text></g>
+<g><rect x="22" y="160" width="104" height="26" rx="13" class="ink"/><text x="74" y="177" text-anchor="middle" class="tw" style="font-size:10px">Channels</text></g>
+<rect x="142" y="30" width="258" height="218" rx="16" class="box"/>
+<text x="158" y="54" class="ts">PLAN</text>
+<g><rect x="156" y="66" width="86" height="24" rx="12" class="col"/><text x="199" y="82" text-anchor="middle" class="t" style="font-size:10px">Goals</text></g>
+<g><rect x="156" y="98" width="86" height="24" rx="12" class="col"/><text x="199" y="114" text-anchor="middle" class="t" style="font-size:10px">Calendar</text></g>
+<g><rect x="156" y="130" width="86" height="24" rx="12" class="col"/><text x="199" y="146" text-anchor="middle" class="t" style="font-size:10px">Roles</text></g>
+<g><rect x="156" y="162" width="86" height="24" rx="12" class="col"/><text x="199" y="178" text-anchor="middle" class="t" style="font-size:10px">Measures</text></g>
+<rect x="256" y="46" width="130" height="86" rx="12" class="ink"/>
+<text x="270" y="66" class="tw" style="font-size:10px">CAMPAIGNS</text>
+<rect x="270" y="76" width="48" height="10" rx="5" class="org grow"/><rect x="270" y="94" width="76" height="10" rx="5" fill="var(--paper)" opacity=".8" class="grow"/><rect x="270" y="112" width="60" height="10" rx="5" fill="var(--paper)" opacity=".8" class="grow"/>
+<rect x="256" y="144" width="130" height="86" rx="12" class="ink"/>
+<text x="270" y="164" class="tw" style="font-size:10px">TOOLS</text>
+<rect x="270" y="174" width="22" height="44" rx="4" fill="var(--paper)" opacity=".85"/><rect x="296" y="174" width="22" height="44" rx="4" fill="var(--paper)" opacity=".85"/><rect x="322" y="174" width="22" height="44" rx="4" fill="var(--paper)" opacity=".85"/><rect x="348" y="174" width="22" height="44" rx="4" fill="var(--paper)" opacity=".85"/>
+<rect x="273" y="180" width="16" height="10" rx="3" class="org ping"/><rect x="299" y="194" width="16" height="10" rx="3" class="org ping d2"/>
+<path d="M414 135 H440" class="ln flow"/><path d="M434 129l7 6-7 6" class="ln"/>
+<rect x="444" y="96" width="70" height="78" rx="14" class="org"/>
+<text x="479" y="126" text-anchor="middle" class="t" style="font-size:11px">Faster,</text><text x="479" y="141" text-anchor="middle" class="t" style="font-size:11px">better</text><text x="479" y="156" text-anchor="middle" class="t" style="font-size:11px">marketing</text>
+<text x="74" y="214" text-anchor="middle" class="ts">The big picture</text><text x="199" y="210" text-anchor="middle" class="ts">The plan</text><text x="321" y="241" text-anchor="middle" class="ts">The work</text>
+</svg>
+<figcaption>Every tool sits inside a plan. Every plan sits inside a strategy.</figcaption>
+</figure>
+<ol>
+<li><span><b>Set the strategy.</b> The brand, who we are talking to, one core message, and the channels that reach them.</span></li>
+<li><span><b>Make the plan.</b> Goals, a calendar, who does what, and how we will know it is working.</span></li>
+<li><span><b>Run the work.</b> Campaigns, plus custom tools like an open idea board and content workflows, so posts go out with a plan and better quality.</span></li>
+</ol>
+<p class="tools">Built with Claude, GitHub, Cloudflare and a shared project board.</p>
+</article>
+
+<article class="pcard" aria-labelledby="p-brain">
+<div class="intro"><div><div class="tagrow"><span class="status">In progress &#183; Knowledge</span></div>
+<h2 id="p-brain">A company brain</h2></div>
+<p class="for">For a small family company whose know-how lived in one person's head, a few inboxes, and a lot of old files.</p></div>
+<figure class="stage" aria-label="Diagram: you reach the company brain by voice in the car, a phone app, or a laptop, and it answers back. On the other side it connects, in both directions, to customer inquiries, scheduling, follow-ups, invoicing, and marketing.">
+<svg viewBox="0 0 520 300">
+<text x="64" y="26" text-anchor="middle" class="ts">YOU, ANYWHERE</text>
+<text x="452" y="14" text-anchor="middle" class="ts">YOUR OPERATIONS</text>
+<g class=""><rect x="8" y="44" width="112" height="26" rx="13" class="ink"/><text x="64.0" y="61" text-anchor="middle" class="tw" style="font-size:10px">Voice, in the car</text></g>
+<path d="M122 57 H186" class="ln"/><path d="M180 52l6 5-6 5M128 52l-6 5 6 5" class="ln"/>
+<g class=""><rect x="8" y="100" width="112" height="26" rx="13" class="ink"/><text x="64.0" y="117" text-anchor="middle" class="tw" style="font-size:10px">Phone app</text></g>
+<path d="M122 113 H186" class="ln"/><path d="M180 108l6 5-6 5M128 108l-6 5 6 5" class="ln"/>
+<g class=""><rect x="8" y="156" width="112" height="26" rx="13" class="ink"/><text x="64.0" y="173" text-anchor="middle" class="tw" style="font-size:10px">Laptop</text></g>
+<path d="M122 169 H186" class="ln"/><path d="M180 164l6 5-6 5M128 164l-6 5 6 5" class="ln"/>
+<circle cx="124" cy="57" r="4.5" class="org drop d" style="--dx:60px;--dy:0px"/>
+<circle cx="124" cy="113" r="4.5" class="org drop d2" style="--dx:60px;--dy:0px"/>
+<circle cx="124" cy="169" r="4.5" class="org drop d3" style="--dx:60px;--dy:0px"/>
+<rect x="190" y="40" width="140" height="150" rx="14" class="ink"/>
+<path d="M275.6 104.4 A21 21 0 1 1 256.6 75.6" fill="none" stroke="var(--paper)" stroke-width="12" stroke-linecap="round"/><circle cx="269" cy="80" r="6" class="org"/>
+<text x="260" y="140" text-anchor="middle" class="tw">COMPANY BRAIN</text><text x="260" y="160" text-anchor="middle" class="tw" style="font-weight:600;font-size:10px;opacity:.75">one place you own</text>
+<g class=""><rect x="386" y="22" width="126" height="26" rx="13" class="box"/><text x="449.0" y="39" text-anchor="middle" class="t" style="font-size:10.5px">Customer inquiries</text></g>
+<path d="M330 115 C356 115 360 35 384 35" class="ln flow"/>
+<g class=""><rect x="386" y="66" width="126" height="26" rx="13" class="box"/><text x="449.0" y="83" text-anchor="middle" class="t" style="font-size:10.5px">Scheduling</text></g>
+<path d="M330 115 C356 115 360 79 384 79" class="ln flow"/>
+<g class=""><rect x="386" y="110" width="126" height="26" rx="13" class="box"/><text x="449.0" y="127" text-anchor="middle" class="t" style="font-size:10.5px">Follow-ups</text></g>
+<path d="M330 115 C356 115 360 123 384 123" class="ln flow"/>
+<g class=""><rect x="386" y="154" width="126" height="26" rx="13" class="box"/><text x="449.0" y="171" text-anchor="middle" class="t" style="font-size:10.5px">Invoicing</text></g>
+<path d="M330 115 C356 115 360 167 384 167" class="ln flow"/>
+<g class=""><rect x="386" y="198" width="126" height="26" rx="13" class="box"/><text x="449.0" y="215" text-anchor="middle" class="t" style="font-size:10.5px">Marketing</text></g>
+<path d="M330 115 C356 115 360 211 384 211" class="ln flow"/>
+<circle cx="334" cy="115" r="4.5" class="org drop d3" style="--dx:50px;--dy:-80px"/><circle cx="334" cy="115" r="4.5" class="org drop" style="--dx:50px;--dy:52px"/>
+<path d="M60 248 H460" class="dash"/><circle cx="60" cy="248" r="6" class="org"/><circle cx="260" cy="248" r="6" class="ink"/><circle cx="460" cy="248" r="6" class="org"/>
+<text x="60" y="274" text-anchor="middle" class="ts">Talk to it anywhere</text><text x="260" y="274" text-anchor="middle" class="ts">It remembers</text><text x="460" y="274" text-anchor="middle" class="ts">It helps run the work</text></svg>
+<figcaption>Same brain wherever you are. It talks with you on one side and with the work on the other.</figcaption>
+</figure>
+<ol>
+<li><span><b>Talk to it anywhere.</b> Voice while you drive, a message from your phone, or typing at your laptop. Each one adds to it and gets answers back.</span></li>
+<li><span><b>It remembers.</b> Notes, meetings, and past work live in one private place the company owns, sorted so anyone can find them.</span></li>
+<li><span><b>It helps run the work.</b> The next step connects it to customer inquiries, scheduling, follow-ups, invoicing, and marketing, in both directions.</span></li>
+</ol>
+<p class="tools">Built with Claude and a private GitHub repository.</p>
+</article>
+
+<article class="pcard" aria-labelledby="p-family">
+<div class="intro"><div><div class="tagrow"><span class="status">Ready to set up &#183; Family</span></div>
+<h2 id="p-family">A family planner</h2></div>
+<p class="for">For families who want kids to get organized on their own. One-time setup, no monthly fees, and no app to download.</p></div>
+<figure class="stage" aria-label="Diagram: a parent sets up the planner once and shares a link. Each kid opens it on a phone and gets their own dashboard with goals, music, what they want to learn, needs and wants, rewards and their own colors.">
+<svg viewBox="0 0 520 300">
+<rect x="12" y="70" width="112" height="96" rx="14" class="ink"/>
+<text x="68" y="96" text-anchor="middle" class="tw">YOU SET IT UP</text>
+<text x="68" y="114" text-anchor="middle" class="tw" style="font-weight:600;font-size:10px">Prompt + setup guide</text>
+<rect x="30" y="126" width="76" height="26" rx="13" class="org"/><text x="68" y="143" text-anchor="middle" class="t" style="font-size:10px">Your login</text>
+<path d="M124 118 H156" class="ln flow"/>
+<rect x="158" y="102" width="70" height="32" rx="16" class="box"/><text x="193" y="122" text-anchor="middle" class="t" style="font-size:10px">One link</text>
+<path d="M228 118 C246 118 248 80 266 80 M228 118 C256 150 320 176 350 176 M228 118 C250 210 380 236 434 236" class="ln flow"/>
+<g>
+<rect x="268" y="14" width="74" height="132" rx="14" class="box"/>
+<rect x="276" y="24" width="58" height="14" rx="7" class="org"/><text x="305" y="34" text-anchor="middle" class="t" style="font-size:8px">Maya</text>
+<text x="280" y="54" class="ts" style="font-size:8px">GOALS</text>
+<rect x="280" y="58" width="9" height="9" rx="2" class="org"/><rect x="293" y="60" width="36" height="5" rx="2.5" fill="var(--soft)"/>
+<rect x="280" y="71" width="9" height="9" rx="2" class="box" style="stroke-width:1.5"/><path d="M281.5 75 l2.5 2.5 4-5" class="ln tick" style="stroke-width:1.5"/><rect x="293" y="73" width="30" height="5" rx="2.5" fill="var(--soft)"/>
+<text x="280" y="96" class="ts" style="font-size:8px">MUSIC &#183; LEARN</text>
+<rect x="280" y="100" width="22" height="16" rx="4" class="ink"/><rect x="306" y="100" width="22" height="16" rx="4" fill="var(--stone)"/>
+<text x="280" y="130" class="ts" style="font-size:8px">REWARDS</text>
+<circle cx="285" cy="137" r="4" class="org"/><circle cx="296" cy="137" r="4" class="org"/><circle cx="307" cy="137" r="4" class="org star"/><circle cx="318" cy="137" r="4" fill="var(--rule)"/>
+</g>
+<g>
+<rect x="352" y="72" width="74" height="132" rx="14" class="box"/>
+<rect x="360" y="82" width="58" height="14" rx="7" class="ink"/><text x="389" y="92" text-anchor="middle" class="tw" style="font-size:8px">Leo</text>
+<text x="364" y="112" class="ts" style="font-size:8px">NEED &#183; WANT</text>
+<rect x="364" y="116" width="22" height="16" rx="4" fill="var(--stone)"/><rect x="390" y="116" width="22" height="16" rx="4" class="org"/>
+<text x="364" y="146" class="ts" style="font-size:8px">GOALS</text>
+<rect x="364" y="150" width="9" height="9" rx="2" class="ink"/><rect x="377" y="152" width="34" height="5" rx="2.5" fill="var(--soft)"/>
+<text x="364" y="176" class="ts" style="font-size:8px">REWARDS</text>
+<circle cx="369" cy="184" r="4" class="ink"/><circle cx="380" cy="184" r="4" class="ink star d2"/><circle cx="391" cy="184" r="4" fill="var(--rule)"/>
+</g>
+<g>
+<rect x="436" y="130" width="74" height="132" rx="14" class="box"/>
+<rect x="444" y="140" width="58" height="14" rx="7" fill="var(--stone)"/><text x="473" y="150" text-anchor="middle" class="t" style="font-size:8px">Ava</text>
+<text x="448" y="170" class="ts" style="font-size:8px">LEARN</text>
+<rect x="448" y="174" width="50" height="6" rx="3" fill="var(--rule)"/><rect x="448" y="174" width="30" height="6" rx="3" class="org grow"/>
+<text x="448" y="198" class="ts" style="font-size:8px">MUSIC</text>
+<rect x="448" y="202" width="22" height="16" rx="4" class="org"/><rect x="474" y="202" width="22" height="16" rx="4" class="ink"/>
+<text x="448" y="234" class="ts" style="font-size:8px">REWARDS</text>
+<circle cx="453" cy="242" r="4" class="org"/><circle cx="464" cy="242" r="4" class="org star d3"/>
+</g>
+<path d="M20 240 H240" class="dash"/>
+<circle cx="20" cy="240" r="6" class="org"/><circle cx="240" cy="240" r="6" class="ink"/>
+<text x="20" y="266" class="ts">Your email, your data</text>
+<text x="240" y="266" text-anchor="end" class="ts">Their own dashboard</text>
+</svg>
+<figcaption>Set it up once. Each kid makes it their own.</figcaption>
+</figure>
+<ol>
+<li><span><b>One-time setup.</b> I give you the prompt and the step-by-step instructions. No monthly fees, ever.</span></li>
+<li><span><b>Each kid builds their own.</b> Goals, music, what they need and want, what they want to learn, rewards and their own colors. Getting organized becomes theirs.</span></li>
+<li><span><b>Share a link.</b> It opens on any phone with no app to download and nothing tracking them. You control the login, it runs on your email, the data stays with you, and you can change it anytime.</span></li>
+</ol>
+<p class="tools">A simple website you own. The sky is the limit on what goes in it.</p>
+</article>
+
+<article class="pcard tbc" aria-labelledby="p-tbc">
+<div class="tbc-head"><div class="tagrow"><span class="status">Training &#183; Culture</span></div>
+<h2 id="p-tbc">Train and build your culture</h2>
+<p class="for">Built from years of teaching young adults to grow with technology, coaching teams, consulting with startups and building my own, and designing and running curriculum. All of it with one purpose: helping people grow through experience.</p></div>
+<div class="tbc-part">
+<div class="intro"><div><div class="tagrow"><span class="status">Part 1 &#183; Training</span></div>
+<h3 id="p-train">Training built around your people</h3></div>
+<p class="for">Learning that starts with what people already care about and ends with skills they use at work.</p></div>
+<figure class="stage" aria-label="Diagram: a concept goes into customized learning, built from personal interests, podcasts, visuals, in-person sessions, learning on your own time, curiosity, and problem solving. It then moves into customized skill building: real-work exercises, hands-on labs, problems that get harder each round, and quick feedback. The result is a curious problem solver.">
+<svg viewBox="0 0 520 300">
+<rect x="6" y="96" width="98" height="46" rx="12" class="ink"/><text x="55" y="124" text-anchor="middle" class="tw">Concepts</text>
+<path d="M104 119 H134" class="ln flow"/><path d="M128 113l7 6-7 6" class="ln"/>
+<rect x="138" y="20" width="200" height="180" rx="16" class="col"/><text x="238" y="40" text-anchor="middle" class="ts">CUSTOMIZED LEARNING</text>
+<g class="bob b0"><g class=""><rect x="150" y="52" width="96" height="26" rx="13" class="box"/><text x="198.0" y="69" text-anchor="middle" class="t" style="font-size:9.5px">Personal interests</text></g></g>
+<g class="bob b1"><g class=""><rect x="258" y="52" width="64" height="26" rx="13" class="box"/><text x="290.0" y="69" text-anchor="middle" class="t" style="font-size:9.5px">Podcasts</text></g></g>
+<g class="bob b2"><g class=""><rect x="150" y="88" width="56" height="26" rx="13" class="box"/><text x="178.0" y="105" text-anchor="middle" class="t" style="font-size:9.5px">Visuals</text></g></g>
+<g class="bob b3"><g class=""><rect x="214" y="88" width="66" height="26" rx="13" class="box"/><text x="247.0" y="105" text-anchor="middle" class="t" style="font-size:9.5px">In person</text></g></g>
+<g class="bob b0"><g class=""><rect x="150" y="124" width="104" height="26" rx="13" class="box"/><text x="202.0" y="141" text-anchor="middle" class="t" style="font-size:9.5px">On your own time</text></g></g>
+<g class="bob b1"><g class=""><rect x="262" y="124" width="62" height="26" rx="13" class="box"/><text x="293.0" y="141" text-anchor="middle" class="t" style="font-size:9.5px">Curiosity</text></g></g>
+<g class="bob b2"><g class=""><rect x="180" y="160" width="100" height="26" rx="13" class="box"/><text x="230.0" y="177" text-anchor="middle" class="t" style="font-size:9.5px">Problem solving</text></g></g>
+<path d="M338 110 H364" class="ln flow"/><path d="M358 104l7 6-7 6" class="ln"/>
+<rect x="368" y="20" width="132" height="180" rx="16" class="col"/><text x="434" y="40" text-anchor="middle" class="ts">CUSTOMIZED SKILLS</text>
+<g class=""><rect x="378" y="60" width="112" height="26" rx="13" class="box"/><text x="434.0" y="77" text-anchor="middle" class="t" style="font-size:9.5px">Real-work exercises</text></g>
+<g class=""><rect x="378" y="96" width="112" height="26" rx="13" class="box"/><text x="434.0" y="113" text-anchor="middle" class="t" style="font-size:9.5px">Hands-on labs</text></g>
+<g class=""><rect x="378" y="132" width="112" height="26" rx="13" class="box"/><text x="434.0" y="149" text-anchor="middle" class="t" style="font-size:9.5px">Harder each round</text></g>
+<g class=""><rect x="378" y="168" width="112" height="26" rx="13" class="box"/><text x="434.0" y="185" text-anchor="middle" class="t" style="font-size:9.5px">Quick feedback</text></g>
+<circle cx="72" cy="119" r="5" class="org drop" style="--dx:300px;--dy:-10px"/>
+<path d="M434 200 V222" class="ln"/><rect x="330" y="226" width="186" height="34" rx="17" class="org"/><text x="423" y="248" text-anchor="middle" class="t">Curious problem solver</text>
+<path d="M40 243 H328" class="dash"/><circle cx="40" cy="243" r="6" class="ink"/><circle cx="238" cy="243" r="6" class="ink"/>
+<text x="40" y="276" text-anchor="middle" class="ts">The idea</text><text x="238" y="276" text-anchor="middle" class="ts">Learned your way</text><text x="423" y="282" text-anchor="middle" class="ts">Skilled, and still curious</text></svg>
+<figcaption>Curious enough to learn what&#8217;s new. Practical enough to use it.</figcaption>
+</figure>
+<ol>
+<li><span><b>Learn it your way.</b> The same concept, delivered through what each person cares about: their interests, audio, visuals, in person or on their own time.</span></li>
+<li><span><b>Build the skill.</b> Exercises from their real work, hands-on labs in their own tools, and problems that get harder as they go.</span></li>
+<li><span><b>Keep going.</b> People leave curious enough to learn what is new and practical enough to put it to work.</span></li>
+</ol>
+</div>
+<div class="tbc-part">
+<div class="intro"><div><div class="tagrow"><span class="status">Part 2 &#183; Culture</span></div>
+<h3 id="p-culture">A culture of curious problem solvers</h3></div>
+<p class="for">For organizations that want people to keep growing with technology long after a training ends.</p></div>
+<figure class="stage" aria-label="Diagram: first, set the norms: the big picture of your company, technology, and growth. Second, create environments where growth is experienced through technology and valued, and error is not treated as failure. Third, one curious problem solver becomes a connected group.">
+<svg viewBox="0 0 520 300">
+<rect x="8" y="30" width="150" height="170" rx="16" class="col"/><text x="83" y="52" text-anchor="middle" class="ts">1 &#183; SET THE NORMS</text>
+<g class=""><rect x="22" y="64" width="122" height="26" rx="13" class="box"/><text x="83.0" y="81" text-anchor="middle" class="t" style="font-size:10px">Your company</text></g>
+<g class=""><rect x="22" y="96" width="122" height="26" rx="13" class="box"/><text x="83.0" y="113" text-anchor="middle" class="t" style="font-size:10px">Technology</text></g>
+<g class=""><rect x="22" y="128" width="122" height="26" rx="13" class="box"/><text x="83.0" y="145" text-anchor="middle" class="t" style="font-size:10px">Growth</text></g>
+<g class=""><rect x="22" y="160" width="122" height="26" rx="13" class="ink"/><text x="83.0" y="177" text-anchor="middle" class="tw" style="font-size:10px">The big picture</text></g>
+<path d="M158 115 H184" class="ln flow"/><path d="M178 109l7 6-7 6" class="ln"/>
+<rect x="188" y="30" width="150" height="170" rx="16" class="col"/><text x="263" y="52" text-anchor="middle" class="ts">2 &#183; CREATE ENVIRONMENTS</text>
+<g class="bob b0"><g class=""><rect x="202" y="64" width="122" height="26" rx="13" class="box"/><text x="263.0" y="81" text-anchor="middle" class="t" style="font-size:10px">Growth experienced</text></g></g>
+<g class="bob b1"><g class=""><rect x="202" y="96" width="122" height="26" rx="13" class="box"/><text x="263.0" y="113" text-anchor="middle" class="t" style="font-size:10px">Error, not failure</text></g></g>
+<g class="bob b2"><g class=""><rect x="202" y="128" width="122" height="26" rx="13" class="box"/><text x="263.0" y="145" text-anchor="middle" class="t" style="font-size:10px">Growth valued</text></g></g>
+<g class="bob b3"><g class=""><rect x="202" y="160" width="122" height="26" rx="13" class="box"/><text x="263.0" y="177" text-anchor="middle" class="t" style="font-size:10px">Through technology</text></g></g>
+<path d="M338 115 H364" class="ln flow"/><path d="M358 109l7 6-7 6" class="ln"/>
+<rect x="368" y="30" width="144" height="170" rx="16" class="ink"/><text x="440" y="52" text-anchor="middle" class="tw" style="font-size:10px">3 &#183; THE CULTURE</text>
+<path d="M440 112 L440.0 70.0" stroke="var(--paper)" stroke-width="1.5" opacity=".5" class="join"/>
+<path d="M440 112 L476.4 91.0" stroke="var(--paper)" stroke-width="1.5" opacity=".5" class="join"/>
+<path d="M440 112 L476.4 133.0" stroke="var(--paper)" stroke-width="1.5" opacity=".5" class="join"/>
+<path d="M440 112 L440.0 154.0" stroke="var(--paper)" stroke-width="1.5" opacity=".5" class="join"/>
+<path d="M440 112 L403.6 133.0" stroke="var(--paper)" stroke-width="1.5" opacity=".5" class="join"/>
+<path d="M440 112 L403.6 91.0" stroke="var(--paper)" stroke-width="1.5" opacity=".5" class="join"/>
+<path d="M440.0 70.0 L476.4 91.0" stroke="var(--paper)" stroke-width="1.5" opacity=".5" class="join"/>
+<path d="M476.4 91.0 L476.4 133.0" stroke="var(--paper)" stroke-width="1.5" opacity=".5" class="join"/>
+<path d="M476.4 133.0 L440.0 154.0" stroke="var(--paper)" stroke-width="1.5" opacity=".5" class="join"/>
+<path d="M440.0 154.0 L403.6 133.0" stroke="var(--paper)" stroke-width="1.5" opacity=".5" class="join"/>
+<path d="M403.6 133.0 L403.6 91.0" stroke="var(--paper)" stroke-width="1.5" opacity=".5" class="join"/>
+<path d="M403.6 91.0 L440.0 70.0" stroke="var(--paper)" stroke-width="1.5" opacity=".5" class="join"/>
+<circle cx="440.0" cy="112.0" r="8" class="org "/>
+<circle cx="440.0" cy="70.0" r="6" class="paperdot pop p1"/>
+<circle cx="476.4" cy="91.0" r="6" class="paperdot pop p2"/>
+<circle cx="476.4" cy="133.0" r="6" class="paperdot pop p3"/>
+<circle cx="440.0" cy="154.0" r="6" class="paperdot pop p4"/>
+<circle cx="403.6" cy="133.0" r="6" class="paperdot pop p5"/>
+<circle cx="403.6" cy="91.0" r="6" class="paperdot pop p6"/>
+<text x="440" y="180" text-anchor="middle" class="tw" style="font-size:10px">Curious problem solvers</text>
+<path d="M83 243 H440" class="dash"/><circle cx="83" cy="243" r="6" class="ink"/><circle cx="263" cy="243" r="6" class="ink"/><circle cx="440" cy="243" r="6" class="org"/>
+<text x="83" y="270" text-anchor="middle" class="ts">Understand it</text><text x="263" y="270" text-anchor="middle" class="ts">Experience it</text><text x="440" y="270" text-anchor="middle" class="ts">Grow together</text></svg>
+<figcaption>One curious problem solver becomes a group of them.</figcaption>
+</figure>
+<ol>
+<li><span><b>Set the norms.</b> Understand the big picture of your company, technology, and growth, and agree on how growth is supported.</span></li>
+<li><span><b>Create the environments.</b> Places where growth is experienced through technology and valued, and an error is part of learning, not a failure.</span></li>
+<li><span><b>Grow the culture.</b> A culture of curious problem solvers, growing through technology and through your company.</span></li>
+</ol>
+</div>
+</article>
+
+<p class="coming">More on the way: video editing, websites, AI 101 training. Each gets added here once it ships.</p>
+
+</div></section>
+
+<section class="pmore" data-page="Smaller builds"><div class="wrap">
+<div class="eb">Smaller builds</div><h2 class="ph">More things I have built.</h2>
+<div class="apps">
+<div class="app"><div class="viz dia"><svg viewBox="0 0 260 96" role="img" aria-label="A new inquiry becomes an AI draft, a person approves it, then it sends.">
+<g class="l-node"><rect x="4" y="30" width="48" height="36" rx="9"/></g><path d="M14 42h28 M14 50h28 M14 58h18" class="ln2"/>
+<path d="M56 48 H72" class="wire"/><path d="M68 44l5 4-5 4" class="arrow"/>
+<g class="l-node"><rect x="76" y="30" width="48" height="36" rx="9"/></g><text x="100" y="52" class="t b">Draft</text>
+<path d="M128 48 H144" class="wire"/><path d="M140 44l5 4-5 4" class="arrow"/>
+<circle cx="168" cy="48" r="20" class="done"/><path d="M159 48l6 6 12-12" class="ck"/>
+<path d="M192 48 H208" class="wire"/><path d="M204 44l5 4-5 4" class="arrow"/>
+<g class="l-node"><rect x="212" y="30" width="44" height="36" rx="9"/></g><text x="234" y="52" class="t b">Sent</text>
+<text x="28" y="86" class="t">Inquiry</text><text x="100" y="86" class="t">AI drafts</text><text x="168" y="86" class="t b">You approve</text><text x="234" y="86" class="t">Sends</text>
+</svg></div><h3>Follow-up assistant</h3><p>A new inquiry comes in and AI drafts the reply. Nothing sends until a person approves it.</p></div>
+<div class="app"><div class="viz dia"><svg viewBox="0 0 260 96" role="img" aria-label="A document with names blacked out before it goes to an AI, all on your own computer.">
+<g class="l-node"><rect x="70" y="4" width="120" height="60" rx="10"/></g>
+<rect x="84" y="20" width="30" height="8" rx="3" class="hub"/><path d="M120 24h56" class="ln2"/>
+<path d="M84 38h40" class="ln2"/><rect x="130" y="34" width="34" height="8" rx="3" class="hub"/>
+<path d="M84 52h22" class="ln2"/><rect x="112" y="48" width="26" height="8" rx="3" class="hub"/><path d="M144 52h32" class="ln2"/>
+<rect x="66" y="72" width="128" height="20" rx="10" class="l-chip"/><text x="130" y="85.5" class="t b">Stays on your computer</text>
+</svg></div><h3>Anonymizer</h3><p>Strips names and personal details out of a document before it goes to an AI, then puts them back. It never touches the internet.</p><a class="try" href="https://gu-27.github.io/anonymizer/" target="_blank" rel="noopener">Try it</a></div>
+<div class="app"><div class="viz dia"><svg viewBox="0 0 260 96" role="img" aria-label="A dashboard with a bar chart and a sorted list.">
+<g class="l-node"><rect x="4" y="6" width="252" height="84" rx="10"/></g>
+<rect x="18" y="56" width="16" height="22" rx="3" class="hub"/><rect x="40" y="42" width="16" height="36" rx="3" class="hub"/><rect x="62" y="48" width="16" height="30" rx="3" class="hub"/><rect x="84" y="28" width="16" height="50" rx="3" class="cite"/><rect x="106" y="38" width="16" height="40" rx="3" class="hub"/>
+<path d="M140 22h96 M140 38h80 M140 54h90 M140 70h64" class="ln2"/>
+</svg></div><h3>Program dashboard</h3><p>Thirty-five degree programs on one interactive page, with a map, comparisons, and a sortable directory.</p><a class="try" href="https://gu-27.github.io/sports_analytics_dashboard/" target="_blank" rel="noopener">Try it</a></div>
+</div>
+</div></section>
+
+<div class="close"><div class="wrap">
+<div><div class="tag">Free &#183; No commitment</div><h2>Have a problem like these? <span>Let&#8217;s talk it through.</span></h2><p>Every conversation starts the same way: thirty free minutes, no pitch, and an honest answer about whether I can help.</p></div>
+<div class="acts"><div class="phone"><small>Call</small>(509) 795-0112</div><a class="btn go" href="https://calendar.app.google/bfwvT6jSwvPMqio67" data-schedule>Book your free consultation</a></div>
+</div></div>
+</main>
+
+<footer><div class="wrap"><img class="logo" src="img/ict-logo.svg" alt="Inland Custom Tech" width="228" height="40">
+<nav aria-label="Footer"><a href="how.html">How I Help</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="path.html">Your Path</a><a href="help.html">Where It Helps</a><a href="built-with.html">Built With</a><a href="index.html#contact">Contact</a><a href="privacy.html">Privacy</a></nav>
+<span>&#169; 2026 Inland Custom Tech &#183; Spokane &amp; Coeur d&#8217;Alene &#183; Inland Northwest</span></div></footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
