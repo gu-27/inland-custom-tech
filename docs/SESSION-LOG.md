@@ -6,6 +6,16 @@ the next person has to decide. If you are returning cold, read the top entry, th
 
 ---
 
+## 2027-01-01: new supporting line, business card, and one-pager
+
+**State: LIVE on `main`.** Home hero line is now "Technology can do almost anything. I
+focus on what it can do for you." Card and one-pager pair the tagline with "Tailored to
+you." Both are shown at https://inlandcustomtech.com/print/ (public, noindex, not in the
+nav or sitemap). Print PDFs are in `print/`, HTML sources in `print/source/`. The
+one-pager was rebuilt from the home page wording; the Dec 30 flyer file is not in this repo.
+
+---
+
 ## 2026-12-08: Claude, GitHub, Cloudflare diagram page
 
 **State: LIVE on `main`.** New page at `site/diagrams/claude-github-cloudflare/index.html`
