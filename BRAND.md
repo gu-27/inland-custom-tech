@@ -11,7 +11,7 @@ Voice: warm, plain, jargon-free. A capable neighbor, not a faceless tech firm. L
 ## Name and taglines
 - Name: **Inland Custom Tech** (domain: inlandcustomtech.com). Formerly Inland NW AI (inlandnw.ai).
 - Primary tagline / hero: **Technology, made simple.** ("made simple." is the emphasized half.)
-- Print and social pairing: **Technology, made simple. Tailored to you.**
+- Print and social pairing: **Technology, made simple.** with "Tailored to you." as a small add-on line underneath, never at headline size.
 - Supporting line (site hero, one-pager): "Technology can do almost anything. I focus on what it can do for you."
 - Secondary lines: "Technology, built around you." · "Custom tech for the Inland Northwest." · "What could your tech do for you?"
 
