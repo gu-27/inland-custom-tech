@@ -11,7 +11,7 @@ Voice: warm, plain, jargon-free. A capable neighbor, not a faceless tech firm. L
 ## Name and taglines
 - Name: **Inland Custom Tech** (domain: inlandcustomtech.com). Formerly Inland NW AI (inlandnw.ai).
 - Primary tagline / hero: **Technology, made simple.** ("made simple." is the emphasized half.)
-- Print and social pairing: **Technology, made simple.** with "I focus on what it can do for you." as a small line underneath. Avoid "tailored": John finds it too hard for some readers.
+- Print and social pairing: **Technology, made simple.** on its own. On the business card nothing goes under it. Avoid "tailored": John finds it too hard for some readers.
 - Supporting line (site hero, one-pager): "Technology can do almost anything. I focus on what it can do for you."
 - Secondary lines: "Technology, built around you." · "Custom tech for the Inland Northwest." · "What could your tech do for you?"
 
@@ -53,7 +53,7 @@ Rules:
 - Hero: headline and buttons on the left, three lanes on the right (Automation, Analytics, AI). Each lane is a black-outlined card with a small diagram on a stone panel: black strokes, soft-gray dashed lines for manual or optional steps, orange for the outcome.
 - Diagrams: drawn in the palette only. Solid black = the path that works; dashed soft gray = the old or optional way; one orange element = the result. The open C stands in for "your knowledge" in AI diagrams, never a brain.
 - Third-party tool marks ("Built with" section): one color only, soft gray `#6B6A65`, with Claude set apart in orange. Use official marks from the company or a vetted source; where a brand's rules forbid recoloring (Google, Microsoft, OpenAI), show the name in type instead. Never redraw a logo. Say "Built with", never "Powered by".
-- Business card: front black with large reverse logo + "Technology, made simple." and the small line "I focus on what it can do for you."; back off-white with name, title line, 3px rule, phone/email/web/region. Print files in `print/`, shown publicly (noindex) at /print/. One-pager: `print/one-pager.pdf`.
+- Business card: front black with large reverse logo + "Technology, made simple." (nothing under it); back off-white with name, title line, 3px rule, phone/email/web/region. Print files in `print/`, shown publicly (noindex) at /print/. One-pager: `print/one-pager.pdf`.
 
 ## Contact facts
 - John Correia · Founder · Builder · Trainer · Consultant
